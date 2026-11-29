@@ -1,6 +1,6 @@
 # :triangular_ruler: tongji-visual
 
-同济大学视觉形象标识合集 (非官方制作)，用于提供校徽 / 校名矢量图生成方式，以便于组织下模板仓库的编译。
+同济大学视觉形象标识合集 (非官方制作)，提供校徽 / 校名的矢量图，以便于组织下模板仓库的编译。
 
 点击[此处](https://www.tongji.edu.cn/xxgk1/xxbs1.htm)查看同济大学官方网站的标识说明。
 
@@ -20,14 +20,14 @@
 * 同济大学校徽 (tongji-logo)
   * 蓝色版 (tongji-logo-blue)
   * 紫色版 (tongji-logo-purple)
-  * 黑色版 (tongji-logo-black)：用于黑白印刷，研究生学位论文封面示例中的校徽即为黑色
+  * 黑色版 (tongji-logo-black)：用于黑白印刷，同济大学研究生院 2025 年 10 月发布的学位论文封面示例中的校徽即为黑色
 
 每个标识都有四种格式：
 
 | 目录 | 格式 |
 | --- | --- |
 | `eps/` | EPS 源文件 |
-| `ps/` | PostScript 文件 |
+| `ps/` | PostScript 文件，图形与 `eps/` 中的同名文件相同 |
 | `pdf/` | PDF，由 `eps/` 生成 |
 | `svg/` | SVG，由 `pdf/` 生成 |
 
