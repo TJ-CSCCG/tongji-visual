@@ -15,6 +15,8 @@
 #
 # Other versions of the two tools draw the same figures in different bytes.
 set -euo pipefail
+# awk prints the page size with a decimal point whatever the user's locale.
+export LC_ALL=C
 
 cd "$(dirname "$0")/.."
 
@@ -25,7 +27,9 @@ for tool in gs pdftocairo; do
   }
 done
 
+# Start empty, so a file whose EPS was removed or renamed does not linger.
 mkdir -p pdf svg
+rm -f pdf/*.pdf svg/*.svg
 
 for eps in eps/*.eps; do
   name=$(basename "$eps" .eps)
