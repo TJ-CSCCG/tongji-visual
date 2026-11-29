@@ -1,0 +1,50 @@
+name: CI
+
+# Rebuilds pdf/ and svg/ from eps/ with scripts/build.sh and fails when the
+# committed files are not what the script makes: an EPS change comes with its
+# rebuilt PDF and SVG, and the generated files are never edited by hand.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # The committed files are the output of Ubuntu 24.04's Ghostscript and
+    # poppler; other versions write the same figures in other bytes.
+    container: ubuntu:24.04
+    timeout-minutes: 10
+    steps:
+      - name: Install Ghostscript, poppler and git
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            ghostscript poppler-utils git ca-certificates
+          gs --version
+          pdftocairo -v
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build the PDF and SVG files
+        run: scripts/build.sh
+
+      - name: Check the committed files are the built ones
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          changed=$(git status --porcelain -- pdf svg)
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            echo "::error::pdf/ or svg/ is not what scripts/build.sh makes from eps/. Run the script as its header says and commit the result."
+            exit 1
+          fi
+          echo "pdf/ and svg/ are what scripts/build.sh makes from eps/."
